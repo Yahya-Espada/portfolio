@@ -3,7 +3,7 @@ import { Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, Raycaster, RepeatWr
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { calm } from "@/lib/calm";
 import { frame, makeWorld, type Steps, type World } from "./engine";
-import { glance, makeMascot } from "./mascot";
+import { makeMascot } from "./mascot";
 import { balls, bake, box, C, can, canvasTexture, Group, makeBat, makeLetter, paint, part } from "./toys";
 
 const BAT = 0.61, TALL = 2.05, DEPTH = 1;
@@ -55,7 +55,8 @@ export default function* hero(): Steps<World> {
   const spot = new Vector3(3.9, 0, 3.4), state = { intro: 1, fall: 0, out: 0, outTo: 0, swing: 0, poke: 0, grin: 0 };
   let watching = 0, happy = 0; // seconds left to follow the pointer; how much he smiles at you
   let size = 1.2, wide = true, serve: { t: number; hit: typeof blocks[number]; to: Vector3; from: Vector3; struck: boolean } | null = null, next = 5.5;
-  const mouse = new Vector2(), eased = new Vector2(), ray = new Raycaster(), at = new Vector3(), home = new Vector3(), turn = new Quaternion();
+  let beat = 0; // 0..1 from one touch of the ball on his bat to the next
+  const mouse = new Vector2(), eased = new Vector2(), ray = new Raycaster(), at = new Vector3(), home = new Vector3(), played = new Vector3(), turn = new Quaternion();
   const pick = (m: Vector2) => {
     ray.setFromCamera(m, camera);
     const hit = ray.intersectObjects(blocks.map((b) => b.mesh), false)[0];
@@ -64,7 +65,8 @@ export default function* hero(): Steps<World> {
   const throwAt = (hit: typeof blocks[number], to?: Vector3) => {
     if (serve || state.out > 0.2 || state.intro > 0.05) return;
     to ??= hit.g.getWorldPosition(new Vector3()).add(new Vector3(0, TALL * 0.55, DEPTH / 2));
-    serve = { t: 0, hit, to: to.clone(), from: home.clone(), struck: false };
+    beat = 0.5;
+    serve = { t: 0, hit, to: to.clone(), from: played.clone(), struck: false };
     gsap.fromTo(state, { swing: 0 }, { swing: 1, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" });
   };
   let hovered: typeof blocks[number] | undefined;
@@ -130,7 +132,8 @@ export default function* hero(): Steps<World> {
       man.root.scale.setScalar(size);
       man.root.rotation.set(air * 5, wide ? -0.16 : 0.1, 0);
 
-      const beat = (t * 1.05) % 1, up = 4 * beat * (1 - beat), dip = Math.exp(-beat * 9) * 0.1;
+      if (!serve && p.tuck < 0.05 && !calm()) beat = (beat + dt * 1.2) % 1;
+      const up = 4 * beat * (1 - beat), dip = Math.exp(-beat * 9) * 0.1; // he gives a little with every touch
       const s = Math.sin(t * 6.6) * 0.012;
       const jump = Math.sin(state.poke * Math.PI), land = state.poke > 0.8 ? Math.sin((state.poke - 0.8) * 5 * Math.PI) : 0;
       man.root.position.y += jump * 1.5 * size;
@@ -148,22 +151,22 @@ export default function* hero(): Steps<World> {
       const wave = Math.sin(t * 5) * (0.5 + 0.5 * Math.sin(t * 0.9)); // he waves, rests a moment, waves again
       p.lh.set(-1.47 + wave * 0.11, 2.42 - dip, 0.45); p.lb.set(-0.34 + wave * 0.1, -0.3, 0.1); p.lspin = 0.1;
       p.lean = -0.03 + Math.sin(t * 1.65) * 0.025;
-      // Eyes jump first, the head follows. While he waves he looks at you and smiles more.
+      // Eyes jump first, the head follows. He watches the ball; while he waves he looks at you and smiles more.
       watching -= dt;
-      const hello = Math.sin(t * 0.9) > 0.35, near = (v: number) => Math.max(-1, Math.min(1, v)), [gx, gy] = hello ? [0, 0.12] : glance(t);
+      const hello = Math.sin(t * 0.9) > 0.35, near = (v: number) => Math.max(-1, Math.min(1, v)), [gx, gy] = hello ? [0, 0.12] : [0.85, up * 0.9 - 0.15];
       const lx = serve ? -0.9 : watching > 0 ? near((mouse.x - (wide ? 0.5 : -0.1)) * 2) : gx, ly = serve ? 0.4 : watching > 0 ? near(mouse.y * 1.4) : gy, dart = 1 - Math.exp(-dt * 24), turnTo = 1 - Math.exp(-dt * 4);
       p.look.x += (lx - p.look.x) * dart; p.look.y += (ly - p.look.y) * dart;
       p.turn += (lx * 0.2 - p.turn) * turnTo; p.nod += (-0.14 - ly * 0.09 - p.nod) * turnTo;
       happy += ((hello && !serve ? 1 : 0) - happy) * turnTo;
       man.update(t);
       bat.visible = p.tuck < 0.92;
-      const lean = -0.44 + swing * 1.2, grown = 1 - p.tuck; // tilted outwards, red side to the visitor; it comes out with the hand
-      bat.position.set(0.08 - Math.sin(lean) * (BAT + 0.1), 0.26 + Math.cos(lean) * (BAT + 0.1), 0.02).multiplyScalar(grown).add(at.copy(p.rh).lerp(p.body, p.tuck));
-      bat.rotation.set(Math.PI / 2, 0, lean, "ZXY"); bat.scale.setScalar(BAT * grown);
+      const lean = -0.2 + swing, tilt = 0.62 + swing * 0.95, grown = 1 - p.tuck, reach = Math.sin(tilt) * (BAT + 0.1); // flat enough for the ball, upright for a serve; it comes out with the hand
+      bat.position.set(0.06 - Math.sin(lean) * reach, 0.26 + Math.cos(lean) * reach, 0.02 - Math.cos(tilt) * (BAT + 0.1)).multiplyScalar(grown).add(at.copy(p.rh).lerp(p.body, p.tuck));
+      bat.rotation.set(tilt, 0, lean, "ZXY"); bat.scale.setScalar(BAT * grown);
 
       man.root.updateMatrixWorld();
-      home.copy(bat.position).applyMatrix4(man.root.matrixWorld);
-      at.copy(home);
+      home.copy(bat.position).applyMatrix4(man.root.matrixWorld).add(at.set(0, 0.27, 0.16)); // where the ball touches the bat
+      at.copy(home); at.y += up * 1.5;
       if (serve) {
         serve.t += dt;
         const a = serve.t / 0.34, b = (serve.t - 0.34) / 0.62;
@@ -175,10 +178,11 @@ export default function* hero(): Steps<World> {
             serve.hit.vTip -= 4.6; serve.hit.vYaw += off * 6; serve.hit.vHop += 7; state.grin = 1;
           }
           at.lerpVectors(serve.to, home, Math.min(1, b)); at.y += Math.sin(Math.min(1, b) * Math.PI) * 3;
-          if (b >= 1) { serve = null; next = t + 6; }
+          if (b >= 1) { serve = null; beat = 0; next = t + 6; }
         }
       } else if (t > next && !calm()) { next = t + 6; throwAt(blocks[Math.floor(Math.random() * blocks.length)]); }
-      ball.set(0, at, turn, serve ? 0.26 : 0.0001); // out only while he plays
+      played.copy(at);
+      ball.set(0, at, turn, 0.26 * Math.max(0.0001, Math.min(1, grown)));
       loose.forEach((q, i) => ball.set(i + 1, at.set(spot.x + q[0], 0.3, spot.z + q[1]), turn, 0.3));
       ball.done();
     },

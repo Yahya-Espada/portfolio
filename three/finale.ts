@@ -127,13 +127,14 @@ export default function* finale(): Steps<World> {
       p.smile = mix(0.75 - push * 0.6, 1); p.open = mix(0.6 - push * 0.32, 0.8); p.wide = mix(1, 1.04);
       p.brow = mix(0.2 + push * 0.8, -0.1); p.raise = mix(0, 0.7); p.squint = mix(push * 0.24, 0); p.lid = 0;
       man.update(t);
-      iron.visible = k < 0.5 && act.tuck < 0.5;
-      iron.position.set(0, y + 0.3, 0.42); iron.rotation.z = Math.sin(t * 9) * 0.02 * lift;
-      mug.visible = k >= 0.5;
-      mug.position.set(1.62, 2.2, 0.98); mug.rotation.set(0.1, -0.2, 0);
+      const out = act.tuck < 0.92, grown = 1 - act.tuck; // what he holds comes out with his hands
+      iron.visible = k < 0.5 && out; iron.scale.setScalar(grown);
+      iron.position.set(0, y + 0.3, 0.42).lerp(p.body, act.tuck); iron.rotation.z = Math.sin(t * 9) * 0.02 * lift;
+      mug.visible = k >= 0.5 && out; mug.scale.setScalar(grown);
+      mug.position.set(1.62, 2.2, 0.98).lerp(p.body, act.tuck); mug.rotation.set(0.1, -0.2, 0);
       steam.forEach(({ s, i }) => {
         const a = (t * 0.45 + i * 0.5) % 1;
-        s.visible = mug.visible;
+        s.visible = mug.visible && act.tuck < 0.1;
         s.position.set(1.52 + i * 0.2 + Math.sin(a * 7) * 0.05, 2.62 + a * 0.7, 0.98); s.scale.setScalar(Math.max(0.02, Math.sin(a * Math.PI)));
       });
     },

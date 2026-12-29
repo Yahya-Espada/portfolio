@@ -206,7 +206,7 @@ export function* makeMascot() {
     end.position.copy(to);
     end.scale.setScalar(Math.max(0.05, 1 - p.tuck));
     if (which < 2) {
-      dir.copy(to).sub(from).multiplyScalar(0.5).sub(bend).normalize();
+      dir.copy(target).sub(from).multiplyScalar(0.5).sub(elbow).normalize(); // as if unfolded, so a hand never turns over on its way out
       end.quaternion.copy(q.setFromUnitVectors(up, dir)).multiply(spin.setFromAxisAngle(up, roll));
     }
   };

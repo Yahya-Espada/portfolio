@@ -84,6 +84,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; }
 [data-live] > .stage canvas { opacity: 1; }
 .poster { position: absolute; left: 14%; bottom: 18%; width: min(38vw, 26rem); }
 [data-live] > .stage .poster { visibility: hidden; transition: visibility 0s .3s; }
+.hero[data-live] > .stage .poster { opacity: 0; transition: opacity .15s, visibility 0s .15s; } /* gone before the 3D one falls in */
 .scene { --side: 1; position: relative; background: var(--bg); transition: background-color .5s; }
 .scene .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .beats { position: relative; z-index: 1; margin-top: -93svh; padding-inline: max(var(--pad), (100vw - 84rem) / 2); padding-bottom: 7svh; pointer-events: none; }

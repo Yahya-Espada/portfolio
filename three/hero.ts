@@ -156,10 +156,10 @@ export default function* hero(): Steps<World> {
       p.turn += (lx * 0.2 - p.turn) * turnTo; p.nod += (-0.14 - ly * 0.09 - p.nod) * turnTo;
       happy += ((hello && !serve ? 1 : 0) - happy) * turnTo;
       man.update(t);
-      bat.visible = p.tuck < 0.6;
-      const lean = -0.44 + swing * 1.2; // tilted outwards, red side to the visitor
-      bat.position.set(p.rh.x + 0.08 - Math.sin(lean) * (BAT + 0.1), p.rh.y + 0.26 + Math.cos(lean) * (BAT + 0.1), p.rh.z + 0.02);
-      bat.rotation.set(Math.PI / 2, 0, lean, "ZXY"); bat.scale.setScalar(BAT);
+      bat.visible = p.tuck < 0.92;
+      const lean = -0.44 + swing * 1.2, grown = 1 - p.tuck; // tilted outwards, red side to the visitor; it comes out with the hand
+      bat.position.set(0.08 - Math.sin(lean) * (BAT + 0.1), 0.26 + Math.cos(lean) * (BAT + 0.1), 0.02).multiplyScalar(grown).add(at.copy(p.rh).lerp(p.body, p.tuck));
+      bat.rotation.set(Math.PI / 2, 0, lean, "ZXY"); bat.scale.setScalar(BAT * grown);
 
       man.root.updateMatrixWorld();
       home.copy(bat.position).applyMatrix4(man.root.matrixWorld);

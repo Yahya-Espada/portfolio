@@ -18,7 +18,7 @@ export default function Site({ t }: { t: Content }) {
     { ...more.pentaart, url: links.pentaart, art: <PentaArtArt /> },
     { ...more.cicd, url: links.cicd, art: <PipelineArt /> },
     { ...more.sustaina, url: undefined, link: undefined, art: <DeliveryArt /> },
-    { ...more.asplage, url: links.asplage, art: <BeachArt /> },
+    { ...more.asplage, url: undefined, link: undefined, art: <BeachArt /> },
   ];
   const strip = t.background.skills.filter(([, , spoken]) => !spoken).flatMap(([, s]) => s);
 

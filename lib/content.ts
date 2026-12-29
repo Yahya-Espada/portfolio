@@ -5,7 +5,6 @@ export const links = {
   roadless: "https://play.google.com/store/apps/details?id=com.roadless.app",
   pentaart: "https://github.com/Sarahenia20/Pentagos_Django",
   cicd: "https://github.com/Sahargaiche23/Devops/tree/yahyawafi4twin3",
-  asplage: "https://github.com/Yahya-Espada/AS_PlageApp",
 };
 
 export const en = {
@@ -89,13 +88,12 @@ export const en = {
     },
     asplage: {
       name: "AS Plage",
-      what: "Beach and parking allocation.",
-      text: "A mobile app and its API, for citizens, tenants, municipal agents and administrators.",
+      what: "Beaches and parking for the town of Ras Jebel.",
+      text: "The two of us designed and built the mobile app and its API: a map of the beaches, private beaches allocated by the town, calls for tender, complaints and 4 user roles.",
       meta: "Bachelor's final project by two students, 2023",
-      stack: ["React Native", "Node.js", "Express"],
-      link: "AS Plage code",
+      stack: ["React Native", "Node.js", "Express", "PostgreSQL"],
     },
-    also: ["GlowFit Arena, 2024.", "A gym app my ESPRIT team built twice, for the desktop with JavaFX and for the web with Symfony. I built the subscriber profiles and the dietary programs, and handled the integration of the team's modules."],
+    also: ["GlowFit Arena, 2024.", "A gym app my ESPRIT team built twice, for the desktop with JavaFX and for the web with Symfony. I worked mainly on the dietary programs and on integrating the team's modules."],
   },
   background: {
     title: "My path so far",
@@ -235,13 +233,12 @@ export const fr: Content = {
     },
     asplage: {
       name: "AS Plage",
-      what: "Allocation de plages et de parkings.",
-      text: "Une application mobile et son API, pour les citoyens, les locataires, les agents municipaux et les administrateurs.",
+      what: "Plages et parkings pour la commune de Ras Jebel.",
+      text: "Nous avons conçu et développé à deux l'application mobile et son API\u00a0: carte des plages, plages privées allouées par la commune, appels d'offres, réclamations et 4 rôles d'utilisateur.",
       meta: "Projet de fin de licence en binôme, 2023",
-      stack: ["React Native", "Node.js", "Express"],
-      link: "Code d'AS Plage",
+      stack: ["React Native", "Node.js", "Express", "PostgreSQL"],
     },
-    also: ["GlowFit Arena, 2024.", "Une application de salle de sport que mon équipe à ESPRIT a développée deux fois, pour le bureau avec JavaFX et pour le web avec Symfony. J'ai développé les profils des abonnés et les programmes alimentaires, et pris en charge l'intégration des modules de l'équipe."],
+    also: ["GlowFit Arena, 2024.", "Une application de salle de sport que mon équipe à ESPRIT a développée deux fois, pour le bureau avec JavaFX et pour le web avec Symfony. J'ai surtout travaillé sur les programmes alimentaires et sur l'intégration des modules de l'équipe."],
   },
   background: {
     title: "Mon parcours",

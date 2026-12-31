@@ -99,7 +99,8 @@ const rest = () => ({
   body: V(0, 1.98), squash: 1, turn: 0, nod: -0.12, lean: 0,
   lh: V(-1.35, 1.25, 0.35), rh: V(1.35, 1.25, 0.35), lf: V(-0.36, 0.3, 0.05), rf: V(0.36, 0.3, 0.05),
   lb: V(-0.55, 0.1, 0), rb: V(0.55, 0.1, 0), lk: V(-0.12, 0, 0.1), rk: V(0.12, 0, 0.1),
-  toes: 0.65, step: 0, lspin: 0, rspin: 0,
+  /** Shoes: which way they point, and toes down */
+  lyaw: -0.65, ryaw: 0.65, lstep: 0, rstep: 0, lspin: 0, rspin: 0,
   /** 1 = arms and legs folded away: only the ball is left */
   tuck: 0,
   lopen: true, ropen: true, look: V(0, 0),
@@ -243,8 +244,8 @@ export function* makeMascot() {
     limb(1, rh.g, p.rh, p.rb, p.rspin);
     limb(2, ls, p.lf, p.lk);
     limb(3, rs, p.rf, p.rk);
-    ls.quaternion.setFromEuler(e.set(p.step, -p.toes, 0));
-    rs.quaternion.setFromEuler(e.set(p.step, p.toes, 0));
+    ls.quaternion.setFromEuler(e.set(p.lstep, p.lyaw, 0, "YXZ"));
+    rs.quaternion.setFromEuler(e.set(p.rstep, p.ryaw, 0, "YXZ"));
     lh.open.visible = p.lopen; lh.fist.visible = !p.lopen;
     rh.open.visible = p.ropen; rh.fist.visible = !p.ropen;
   }

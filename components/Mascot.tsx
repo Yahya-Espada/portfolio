@@ -117,8 +117,9 @@ const Rider = () => (
     <path d="M70 376l84-84h134l38 84M154 292l38 84 96-84M70 376h122" fill="none" stroke={INK} strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M70 376l84-84h134l38 84M154 292l38 84 96-84M70 376h122" fill="none" stroke={RED} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M288 292l-10-40h34" {...line} strokeWidth="11" />
-    <path d="M168 276c10 24 40 34 62 30M212 280c22 16 52 22 74 16" {...line} />
-    <Shoe at={[238, 314]} flip turn={-18} /><Shoe at={[296, 300]} flip turn={-24} />
+    <path d="M216 276c40 14 34 34 6 50" {...line} /><Shoe at={[214, 330]} flip />
+    <path d="M214 350L172 406" stroke={INK} strokeWidth="9" strokeLinecap="round" /><circle cx="192" cy="376" r="15" fill="#b9bec6" stroke={INK} strokeWidth="6" />
+    <path d="M176 276c48 26 40 62 -14 102" {...line} /><Shoe at={[158, 384]} flip />
   </>
 );
 
